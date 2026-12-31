@@ -1,0 +1,91 @@
+---
+import Page from '../layouts/Page.astro';
+import ProductTour from '../components/ProductTour.astro';
+import { base } from '../site';
+import chapter from '../../../examples/networks.md?raw';
+import '../styles/home.css';
+
+const source = chapter.split('```mermaid')[1].split('```')[0].trim();
+const themes = [
+  ['Cobalt', '#fff', '#172f59', '#124dce'],
+  ['Forest', '#faf8f1', '#253933', '#175d50'],
+  ['Ocean', '#f3f9ff', '#263d52', '#075d97'],
+  ['Sepia', '#f9eed8', '#503927', '#87451b'],
+  ['Lavender', '#fbf7ff', '#453852', '#70429e'],
+  ['Midnight', '#101929', '#d7e4f5', '#89c8ff'],
+  ['Charcoal', '#161918', '#dde6e2', '#89debb'],
+  ['Eclipse', '#000', '#d5e5ff', '#549eff'],
+];
+---
+<Page title="Markdown for students">
+  <div class="intro">
+    <section class="hero">
+      <p class="label">Android reader · In development</p>
+      <h1>Your study notes, <em>ready offline.</em></h1>
+      <p>StudyMD is a Markdown reader for Android. Bring your own chapters, follow diagrams and equations, and pick up where you left off.</p>
+      <div class="actions">
+        <a class="button" href={base + 'examples/'}>Preview a chapter <img src={base + 'ArrowRight.svg'} alt="" /></a>
+        <a href={base + 'guide/'}>Read the guide</a>
+      </div>
+      <a class="try" href="#themes">Try the reading themes ↓</a>
+    </section>
+    <ProductTour />
+  </div>
+  <div class="showcase" id="themes">
+    <section class="demo">
+      <p class="label">Interactive sample</p>
+      <h2>Find your reading theme</h2>
+      <p>Choose a palette to see how the same chapter looks on a bright morning or a late night.</p>
+    </section>
+    <section class="excerpt" aria-label="Sample chapter excerpt">
+      <p class="label">Computer networks</p>
+      <h2>TCP connection setup</h2>
+      <p>TCP establishes a connection in three steps. The client and server exchange messages before sending data.</p>
+      <figure>
+        <div class="endpoints"><span>Client</span><span>Server</span></div>
+        {['SYN', 'SYN + ACK', 'ACK'].map((packet, i) => (
+          <div class:list={['packet', { reverse: i === 1 }]}>
+            <img src={base + (i === 1 ? 'ArrowLeft1.svg' : 'ArrowRight1.svg')} alt={i === 1 ? 'Server to client' : 'Client to server'} />
+            <span>{packet}</span>
+          </div>
+        ))}
+        <figcaption>
+          Three-way handshake
+          <details>
+            <summary>View source</summary>
+            <pre><code>{source}</code></pre>
+          </details>
+        </figcaption>
+      </figure>
+      <h3>Transmission time</h3>
+      <p>For a payload of B bytes and a link rate of R bits per second, the ideal transmission time is</p>
+      <math display="block"><mi>t</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mi>B</mi></mrow><mi>R</mi></mfrac></math>
+    </section>
+    <fieldset class="themes">
+      <legend>Reading theme</legend>
+      <div>
+        {themes.map(([name, paper, ink, accent], i) => (
+          <label style={{ "--paper": paper, "--ink": ink, "--accent": accent }}>
+            <input type="radio" name="theme" checked={i === 0} value={name} />
+            <span aria-hidden="true">Aa</span>{name}
+            <img alt="" src={base + 'Check.svg'} />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+</Page>
+<script>
+  const excerpt = document.querySelector<HTMLElement>('.excerpt')!;
+  for (const radio of document.querySelectorAll<HTMLInputElement>('.themes input')) {
+    function applyTheme() {
+      if (!radio.checked) return;
+      const colors = getComputedStyle(radio);
+      for (const key of ['--paper', '--ink', '--accent']) {
+        excerpt.style.setProperty(key, colors.getPropertyValue(key));
+      }
+    }
+    radio.addEventListener('change', applyTheme);
+    applyTheme();
+  }
+</script>

@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import chapter from '../../../examples/networks.md?raw';
+import { renderChapter } from '../markdown.mjs';
+import 'katex/dist/katex.min.css';
+import { base } from '../site';
+---
+<Page title="Computer networks">
+  <article set:html={await renderChapter(chapter)} />
+  <a class="button" download="networks.md" href={base + 'networks.md'}>Download networks.md</a>
+</Page>

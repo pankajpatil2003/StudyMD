@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { base, repo } from '../site';
+---
+<Page title="Support">
+  <h1>Support</h1>
+  <h2>Checking a chapter</h2>
+  <p>Start with the <a href={base + 'guide/'}>formatting checklist</a>. Compare your headings, tables and code fences with the <a href={base + 'examples/'}>sample chapter</a>.</p>
+  <h2>Reporting a problem</h2>
+  <p>Include the page, device, browser or app version, and steps to reproduce the problem. Use a short fictional example. GitHub issues are public, so leave out personal notes and sensitive details.</p>
+  <a class="button" href={repo + '/issues'}>Open GitHub issues</a>
+</Page>

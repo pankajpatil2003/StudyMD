@@ -1,0 +1,135 @@
+---
+import { base } from '../site';
+const screens = [
+  ['Library', 'Library with five notes and a shortcut to resume Transformer Models at 62%.'],
+  ['Reader', 'Transformer Models chapter with a scaled dot-product attention equation and diagram.'],
+  ['Themes', 'Reading theme settings with a system option and eight palettes.'],
+];
+---
+<section aria-label="StudyMD design preview" class="tour">
+  <div class="stage">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="phone">
+      <div class="display">
+        {screens.map(([name, alt], i) => (
+          <img src={base + name.toLowerCase() + '.png'} width="780" height="1688"
+            alt={alt} aria-hidden={i !== 0 ? 'true' : 'false'} />
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="controls" hidden>
+    {screens.map(([name], i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
+    ))}
+    <button type="button" class="toggle" aria-label="Play preview"></button>
+  </div>
+  <p>Design preview · Android</p>
+</section>
+
+<script>
+  const tour = document.querySelector<HTMLElement>('.tour')!;
+  const controls = tour.querySelector<HTMLElement>('.controls')!;
+  const buttons = [...controls.querySelectorAll('button[aria-pressed]')];
+  const slides = tour.querySelectorAll('img');
+  const toggle = controls.querySelector<HTMLButtonElement>('.toggle')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let playing = !motion.matches;
+  let visible = false;
+  let timer: number | undefined;
+
+  function select(index: number) {
+    current = index;
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      slides[i].setAttribute('aria-hidden', String(i !== index));
+    });
+  }
+
+  function sync() {
+    window.clearInterval(timer);
+    const active = playing && visible && !document.hidden;
+    toggle.setAttribute('aria-label', playing ? 'Pause preview' : 'Play preview');
+    tour.classList.toggle('playing', active);
+    if (active) timer = window.setInterval(() => select((current + 1) % slides.length), 4500);
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    playing = false;
+    select(i);
+    sync();
+  }));
+  toggle.addEventListener('click', () => {
+    playing = !playing;
+    sync();
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) playing = false;
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  controls.hidden = false;
+  sync();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }, { threshold: 0.2 }).observe(tour);
+</script>
+
+<style>
+  .tour { text-align: center; min-width: 0; }
+  .stage { position: relative; isolation: isolate; padding-block: 10px 28px; }
+  .orbit, .orbit::before, .orbit::after {
+    position: absolute; border-radius: 50%; border: 1px solid #b3caf6;
+  }
+  .orbit {
+    width: 98%; aspect-ratio: 1; top: 50%; left: 50%; translate: -50% -50%;
+    background: radial-gradient(circle, #a5c4ff, #dce8ff 68%, transparent 70%);
+    z-index: -1;
+  }
+  .orbit::before { content: ''; inset: 8%; border-color: #fff; }
+  .orbit::after {
+    content: ''; inset: 0; border: none; border-radius: 0;
+    background: radial-gradient(circle at 10% 20%, #124dce 0 6px, transparent 7px),
+      radial-gradient(circle at 93% 75%, #6c9dff 0 9px, transparent 10px);
+    animation: orbit 26s linear infinite paused;
+  }
+  .playing .orbit::after { animation-play-state: running; }
+  @keyframes orbit { to { transform: rotate(1turn); } }
+  .phone {
+    position: relative; width: min(79%, 275px); margin: auto; padding: 7px;
+    background: #0d1629; border-radius: 36px;
+    box-shadow: 0 0 0 2px #657493, 0 0 0 3px #15243e, 0 20px 30px -12px #113f9a52;
+  }
+  .phone::after {
+    content: ''; position: absolute; top: 19%; right: -5px; width: 3px; height: 11%;
+    background: #354769; border-radius: 0 3px 3px 0;
+  }
+  .display { display: grid; overflow: hidden; border-radius: 29px; background: white; }
+  img { grid-area: 1/1; display: block; width: 100%; height: auto; }
+  img[aria-hidden="true"] { opacity: 0; }
+  .display:has(img:last-child[aria-hidden="false"]) img:nth-child(2) { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: opacity .4s ease; }
+    img[aria-hidden="false"] { z-index: 1; animation: enter .5s cubic-bezier(.22,1,.36,1); }
+    img:last-child[aria-hidden="false"] { animation-name: reveal; }
+  }
+  @media (prefers-reduced-motion: reduce) { .orbit::after { animation: none; } }
+  @keyframes enter { from { transform: translateX(8%); } }
+  @keyframes reveal { from { clip-path: inset(0 0 68%); } to { clip-path: inset(0); } }
+  .controls:not([hidden]) {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 2px; padding: 4px; border: 1px solid var(--line); background: white; border-radius: 24px;
+  }
+  button {
+    font: 600 .85rem 'Inter Variable', sans-serif; color: var(--ink); background: none;
+    border: none; border-radius: 24px; padding: .65em .85em; min-height: 40px; cursor: pointer;
+  }
+  button:hover { background: #edf2fb; }
+  button[aria-pressed="true"] { color: white; background: var(--accent); }
+  .toggle { display: grid; place-items: center; width: 40px; padding: 0; }
+  .toggle::before { content: ''; border-left: 11px solid var(--accent); border-block: 7px solid transparent; }
+  .toggle[aria-label="Pause preview"]::before { width: 5px; height: 13px; border: none; border-inline: 3px solid var(--accent); }
+  p { color: #54688a; font-size: .8rem; margin: .6rem 0 0; }
+</style>

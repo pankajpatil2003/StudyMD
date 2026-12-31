@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import guide from '../../../docs/reader-guide.md?raw';
+import { renderChapter } from '../markdown.mjs';
+import { base } from '../site';
+---
+<Page title="Reader guide">
+  <article set:html={await renderChapter(guide)} />
+  <a class="button" href={base + 'examples/'}>Try the sample chapter</a>
+</Page>

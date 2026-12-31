@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { base } from '../site';
+---
+<Page title="Privacy">
+  <h1>Privacy</h1>
+  <h2>On this website</h2>
+  <p>You can read the sample without signing in or uploading notes. This preview uses no analytics scripts. Links to GitHub take you to a separate site.</p>
+  <h2>In the planned Android app</h2>
+  <p>The proposed reader imports a local copy of your chapter for offline use. We’ll confirm how the app handles files and reading progress before release.</p>
+  <a href={base + 'guide/'}>Read about file imports</a>
+</Page>

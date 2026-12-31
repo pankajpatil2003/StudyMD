@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import { base, repo } from '../site';
+---
+<Page title="Releases">
+  <h1>Android releases</h1>
+  <p>The first signed Android build is in development. There’s no APK to install yet.</p>
+  <p>When the build is ready, you’ll find the APK, checksum and installation instructions in <a href={repo + '/releases'}>GitHub Releases</a>. The source archives can’t install the app.</p>
+  <a class="button" href={base + 'examples/'}>Preview a chapter</a>
+</Page>

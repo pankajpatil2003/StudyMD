@@ -1,0 +1,31 @@
+{
+  "name": "studymd-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/lora": "^6.0.2",
+    "@fontsource-variable/roboto-mono": "^6.0.1",
+    "@mermaid-js/mermaid-cli": "^12.2.0",
+    "astro": "^7.5.5",
+    "katex": "^0.19.6",
+    "puppeteer": "^25.19.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-katex": "^7.0.1",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.6"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}
