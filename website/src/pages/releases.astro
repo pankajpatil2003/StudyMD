@@ -3,8 +3,10 @@ import Page from '../layouts/Page.astro';
 import { base, repo } from '../site';
 ---
 <Page title="Releases">
-  <h1>Android releases</h1>
-  <p>The first signed Android build is in development. There’s no APK to install yet.</p>
-  <p>When the build is ready, you’ll find the APK, checksum and installation instructions in <a href={repo + '/releases'}>GitHub Releases</a>. The source archives can’t install the app.</p>
-  <a class="button" href={base + 'examples/'}>Preview a chapter</a>
+  <h1>Android public beta</h1>
+  <p>StudyMD 0.1.0 · Beta 1 · Android 7.0 or later · 114 MiB</p>
+  <a class="button" href="https://github.com/pankajpatil2003/StudyMD/releases/download/v0.1.0-beta.1/StudyMD-0.1.0-beta.1.apk">Download Android APK</a>
+  <p>Read the <a href={repo + '/blob/master/BETA-TERMS.md'}>beta terms</a> and <a href="https://github.com/pankajpatil2003/StudyMD/releases/tag/v0.1.0-beta.1">release notes and checksum</a>. Open the downloaded APK on your phone and follow the installation prompts.</p>
+  <p>If you tested the 0.1.0 build with the .md icon, you already have this version. Keep original copies of your notes. A future stable version may require a fresh import.</p>
+  <a href={base + 'examples/'}>Try a chapter</a> · <a href={base + 'support/'}>Report a problem</a>
 </Page>

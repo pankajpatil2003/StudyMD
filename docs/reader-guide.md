@@ -2,7 +2,7 @@
 
 [StudyMD home](../README.md) · [Practice chapter](../examples/networks.md)
 
-This is a preview of the intended Android workflow. Screen labels may change during development.
+This guide covers the [Android public beta](https://github.com/pankajpatil2003/StudyMD/releases/tag/v0.1.0-beta.1). Keep a separate copy of each original note.
 
 ## Prepare a file
 
@@ -14,7 +14,7 @@ If you use an AI tutor, try this prompt.
 
 Read the result critically. Check definitions, calculations and diagram labels against your course material.
 
-## Planned reading workflow
+## Reading workflow
 
 1. In the library, choose **Import** and select the saved file. Keep your original file as a backup.
 2. Open **Contents** and jump to a section. Adjust text size and theme in the reading controls.
