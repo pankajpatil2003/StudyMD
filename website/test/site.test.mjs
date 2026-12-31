@@ -25,6 +25,11 @@ test('StudyMD static preview', async t => {
       assert.equal(await page.$eval(`link[rel="${rel}"]`, link => link.href), mark);
     }
     const links = await page.$$eval('a', els => els.map(el => el.href));
+    if (!path || path === 'releases/') {
+      const download = await page.$eval('main a.button', link => link.href);
+      assert.equal(download, 'https://github.com/pankajpatil2003/StudyMD/releases/download/v0.1.0-beta.1/StudyMD-0.1.0-beta.1.apk');
+      assert.match(await page.$eval('#apk-info', el => el.textContent), /114 MiB/);
+    }
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.hash), '#main');
     await page.keyboard.press('Enter');

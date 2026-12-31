@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import ProductTour from '../components/ProductTour.astro';
-import { base } from '../site';
+import { android, base } from '../site';
 import chapter from '../../../examples/networks.md?raw';
 import '../styles/home.css';
 
@@ -24,8 +24,13 @@ const themes = [
       <h1>Your study notes, <em>ready offline.</em></h1>
       <p>StudyMD is a Markdown reader for Android. Bring your own chapters, follow diagrams and equations, and pick up where you left off.</p>
       <div class="actions">
-        <a class="button" href={base + 'releases/'}>Get the Android beta <img src={base + 'ArrowRight.svg'} alt="" /></a>
+        <a class="button" href={android.apk} aria-describedby="apk-info">Download Android APK</a>
         <a href={base + 'guide/'}>Read the guide</a>
+      </div>
+      <div class="download-info">
+        <div id="apk-info">v{android.version} · {android.minimum} · {android.size}</div>
+        Open the downloaded APK on your phone to install it.<br />
+        <a href={base + 'releases/'}>Installation and checksum</a> · <a href={android.terms}>Beta terms</a>
       </div>
       <a class="try" href="#themes">Try the reading themes ↓</a>
     </section>

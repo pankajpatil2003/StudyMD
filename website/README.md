@@ -17,4 +17,5 @@ Only render trusted repository content. The static build includes the downloadab
 diagram, highlighted code, and local math fonts.
 
 Review the preview and privacy text against the release plan before publishing.
-No deployment is configured.
+The [Pages workflow](../.github/workflows/pages.yml) builds and tests each push to
+`master` before publishing `website/dist` to [StudyMD](https://pankajpatil2003.github.io/StudyMD/).

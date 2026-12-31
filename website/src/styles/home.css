@@ -20,6 +20,7 @@ main:has(.showcase) { max-width: 68rem; padding: 0; background: transparent; }
 .hero em { font-style: normal; color: var(--accent); }
 .hero p:not(.label) { font-size: 1.1rem; max-width: 28rem; }
 .actions { margin-top: 1.7rem; font-weight: 600; }
+.download-info { margin-top: 1rem; font-size: .9rem; line-height: 1.7; }
 .excerpt {
   grid-area: sample;
   padding: clamp(1.25rem, 3vw, 2.25rem);

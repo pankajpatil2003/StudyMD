@@ -4,7 +4,7 @@ StudyMD is an Android reader for studying Markdown notes offline. Import a chapt
 
 **Android Public Beta 1 is available.** [Download the signed APK](https://github.com/pankajpatil2003/StudyMD/releases/download/v0.1.0-beta.1/StudyMD-0.1.0-beta.1.apk) for Android 7.0 or later (114 MiB). [Installation and checksum](https://github.com/pankajpatil2003/StudyMD/releases/tag/v0.1.0-beta.1) · [Beta terms](BETA-TERMS.md)
 
-[Read the sample chapter](examples/networks.md) · [Reader guide](docs/reader-guide.md) · [Releases](https://github.com/pankajpatil2003/StudyMD/releases)
+[Visit StudyMD](https://pankajpatil2003.github.io/StudyMD/) · [Read the sample chapter](examples/networks.md) · [Reader guide](docs/reader-guide.md) · [Releases](https://github.com/pankajpatil2003/StudyMD/releases)
 
 ## Design preview
 
