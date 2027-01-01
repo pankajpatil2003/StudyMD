@@ -22,7 +22,15 @@ const mark = base + 'mark.png';
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand" href={base}><img src={mark} width="36" height="36" alt="" />StudyMD</a>
-      <nav aria-label="Main">
+      <button class="nav-toggle" type="button" hidden aria-label="Main navigation"
+        aria-controls="main-nav" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+      <nav id="main-nav" aria-label="Main">
         {Object.entries(pages).map(([path, label]) => (
           <a href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a>
         ))}
@@ -33,5 +41,29 @@ const mark = base + 'mark.png';
       <a href={base + 'releases/'}>Android · Public beta</a>
       <a href={base + 'support/'}>Get help</a>
     </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+      const header = toggle.closest('header')!;
+      const expanded = () => toggle.getAttribute('aria-expanded') === 'true';
+      const close = () => toggle.setAttribute('aria-expanded', 'false');
+
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(!expanded()));
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && expanded()) {
+          close();
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (event.target instanceof Element && !toggle.contains(event.target)) close();
+      });
+      document.addEventListener('focusin', event => {
+        if (event.target instanceof Node && !header.contains(event.target)) close();
+      });
+      matchMedia('(max-width: 48rem)').addEventListener('change', close);
+      toggle.hidden = false;
+    </script>
   </body>
 </html>

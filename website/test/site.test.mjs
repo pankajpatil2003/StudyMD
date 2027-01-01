@@ -34,6 +34,16 @@ test('StudyMD static preview', async t => {
     assert.equal(await page.evaluate(() => document.activeElement.hash), '#main');
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+    const menuVisible = () => page.$eval('#main-nav', nav => nav.offsetHeight > 0);
+    assert.equal(await menuVisible(), false);
+    await page.click('.nav-toggle');
+    assert.equal(await menuVisible(), true);
+    assert.equal(await page.$eval('#main-nav [aria-current]', a => a.href), root + path);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.closest('nav')?.id), 'main-nav');
+    await page.keyboard.press('Escape');
+    assert.equal(await menuVisible(), false);
+    assert.ok(await page.$('.nav-toggle:focus[aria-expanded="false"]'));
     for (const link of links) {
       if (link.startsWith('https://github.com/')) continue;
       assert.ok([...paths, 'networks.md'].some(p => link.split('#')[0] === root + p), link);
@@ -76,6 +86,35 @@ test('StudyMD static preview', async t => {
       assert.equal(width, 360, path + ' at ' + size + 'px is ' + width + 'px wide');
     }
   }
+  await page.setViewport({ width: 390, height: 844, hasTouch: true });
+  await page.goto(root);
+  await page.tap('.nav-toggle');
+  await page.tap('main h1');
+  assert.equal(await page.$('#main-nav').then(nav => nav.isVisible()), false);
+  await page.tap('.nav-toggle');
+  await Promise.all([page.waitForNavigation(), page.tap('#main-nav a:nth-child(2)')]);
+  assert.equal(page.url(), root + 'guide/');
+  await page.tap('.nav-toggle');
+  await page.setViewport({ width: 1024, height: 768, hasTouch: true });
+  await page.waitForSelector('.nav-toggle[aria-expanded="false"]', { hidden: true });
+  assert.ok(await page.$eval('#main-nav', nav => nav.offsetHeight > 0));
+  for (const width of [769, 1024, 1440]) {
+    await page.setViewport({ width, height: 800, hasTouch: true });
+    const layout = await page.evaluate(() => {
+      const brand = document.querySelector('.brand').getBoundingClientRect();
+      const nav = document.querySelector('#main-nav').getBoundingClientRect();
+      const rows = new Set([...document.querySelectorAll('#main-nav a')].map(a => a.offsetTop));
+      return { gap: nav.left - brand.right, center: nav.left + nav.width / 2, rows: rows.size };
+    });
+    assert.ok(layout.gap >= 20);
+    assert.equal(layout.rows, 1);
+    if (width >= 1024) assert.ok(Math.abs(layout.center - width / 2) < 1);
+  }
+  await page.setViewport({ width: 320, height: 640, hasTouch: true });
+  await page.waitForSelector('#main-nav', { hidden: true });
+  await page.setJavaScriptEnabled(false);
+  await page.reload();
+  assert.ok(await page.$eval('#main-nav', nav => nav.offsetHeight > 0));
   assert.deepEqual(errors, []);
   const raw = await fetch(root + 'networks.md');
   assert.equal(await raw.text(), await readFile('../examples/networks.md', 'utf8'));
