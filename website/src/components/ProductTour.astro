@@ -79,7 +79,13 @@ const screens = [
 
 <style>
   .tour { text-align: center; min-width: 0; }
-  .stage { position: relative; isolation: isolate; padding-block: 10px 28px; }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    padding-block: 10px 28px;
+    /* Keep the rotating orbit's corners out of the page's scroll area. */
+    overflow-x: clip;
+  }
   .orbit, .orbit::before, .orbit::after {
     position: absolute; border-radius: 50%; border: 1px solid #b3caf6;
   }

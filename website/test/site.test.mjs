@@ -14,6 +14,24 @@ test('StudyMD static preview', async t => {
   const paths = ['', 'guide/', 'examples/', 'privacy/', 'support/', 'releases/'];
   const errors = [];
   page.on('response', res => { if (!res.ok() && res.status() !== 304) errors.push(res.url()); });
+  const mobileContext = await browser.createBrowserContext();
+  const phone = await mobileContext.newPage();
+  await phone.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'no-preference'}]);
+  await phone.setViewport({ width: 320, height: 800, isMobile: true, hasTouch: true });
+  await phone.goto(root);
+  for (const width of [320, 360, 375, 390, 412, 430]) {
+    await phone.setViewport({ width, height: 800, isMobile: true, hasTouch: true });
+    const pageWidth = await phone.evaluate(async () => {
+      await document.fonts.ready;
+      const [orbit] = document.querySelector('.orbit').getAnimations({ subtree: true });
+      // A rotating square reaches its widest bounds at 45 degrees.
+      orbit.pause();
+      orbit.currentTime = orbit.effect.getTiming().duration / 8;
+      return document.documentElement.scrollWidth;
+    });
+    assert.equal(pageWidth, width, 'Product animation overflow at ' + width + 'px');
+  }
+  await mobileContext.close();
   for (const path of paths) {
     await page.setViewport({ width: 360, height: 800 });
     assert.equal((await page.goto(root + path)).status(), 200);
